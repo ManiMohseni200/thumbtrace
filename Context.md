@@ -1052,3 +1052,52 @@ At the end of a work session, update this document's **Current progress snapshot
 ---
 
 **End of Context.md**
+
+---
+
+## 12. Progress Log — 2026-12-17
+
+### Environment
+- OS: macOS 27
+- Architecture: Apple Silicon arm64
+- Python: 3.14.11
+- Virtual environment: `.venv/`
+- Development workflow: macOS Terminal; GitHub Desktop for commits and pushes.
+- VS Code is not required.
+
+### Installed dependencies
+- mediapipe==1.4.0
+- opencv-contrib-python==5.1.0.95
+- numpy==2.5.5
+- matplotlib==3.11.2
+
+`python -m pip check` completed successfully.
+
+### MediaPipe model
+- File: `models/hand_landmarker.task`
+- Source: Official MediaPipe model storage
+- SHA-256:
+  `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`
+- The model file is excluded from Git using `.gitignore`.
+
+### Completed implementation and validation
+- MediaPipe Tasks API imports successfully.
+- HandLandmarker model initializes successfully.
+- IMAGE-mode inference on a blank image completes successfully and detects zero hands as expected.
+- A real hand image was successfully processed using `scripts/test_hand_landmarker.py`.
+- The script exports 21 hand landmarks and an annotated image.
+- The user confirmed that real hand detection and visualization work.
+
+### Current implementation status
+- Static image hand detection: completed and tested.
+- Video input pipeline: not implemented.
+- VIDEO-mode hand tracking: not implemented.
+- Per-frame landmark export: not implemented.
+- Temporal feature extraction: not implemented.
+- Geometric baseline: not implemented.
+- Classical ML and temporal deep learning: not implemented.
+
+### Next milestone
+Implement a reproducible video-processing pipeline using OpenCV and MediaPipe VIDEO mode. Start with a short, controlled, consent-based hand-motion video. Preserve frame indices and timestamps, export landmark data, and optionally generate an annotated video.
+
+Do not collect or analyze real authentication credentials. All later interaction experiments must use the project's synthetic keypad and disposable labels.
