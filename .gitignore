@@ -224,3 +224,6 @@ __marimo__/
 
 # Downloaded MediaPipe model assets
 /models/*.task
+
+# macOS Finder metadata
+.DS_Store
