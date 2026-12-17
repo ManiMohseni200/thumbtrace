@@ -1194,3 +1194,16 @@ Begin temporal feature analysis:
 - Establish reproducible visualization and analysis before training ML models.
 
 No classification model has been trained yet.
+
+### Feature Engineering Design Milestone — 2026-12-18
+
+- Created `docs/feature_specification.md`, version 1.0.
+- Defined MediaPipe landmark index conventions.
+- Defined image coordinate and relative depth interpretation.
+- Specified initial palm geometry, fingertip distances, and projected joint angles.
+- Defined temporal feature candidates: velocity, speed, acceleration, and angle-change rates.
+- Documented missing-data handling, normalization, smoothing, and validation rules.
+- No feature extraction implementation or ML training has been completed yet.
+
+Next:
+Implement and test per-frame geometric features using the existing landmarks.csv.
