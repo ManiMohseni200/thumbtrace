@@ -1135,3 +1135,62 @@ Timestamps are currently reconstructed from frame index and reported FPS. This a
 
 #### Next milestone
 Implement MediaPipe VIDEO-mode hand tracking using `HandLandmarker.detect_for_video()`, connect it to VideoReader, and generate per-frame hand landmark records.
+
+### Video-based Hand Tracking Milestone — 2026-12-18
+
+#### Implementation
+- Added `src/thumbtrace/tracking/hand_tracker.py`.
+- Implemented a reusable `HandTracker` class.
+- Uses MediaPipe Tasks HandLandmarker in VIDEO mode.
+- Uses `detect_for_video()` with strictly increasing timestamps.
+- Converts OpenCV BGR frames to RGB before inference.
+- Supports configurable hand count and confidence thresholds.
+- Added validation for invalid frames and timestamps.
+- Added explicit resource cleanup and context-manager support.
+
+#### Video integration test
+- Successfully connected `VideoReader` and `HandTracker`.
+- Test input: `~/Movies/thumbtrace_test.mov`.
+- Processed all 482 frames.
+- Detected one hand in all 482 frames.
+- Tracking coverage: 100.00%.
+- Total hand detections: 482.
+- VIDEO-mode inference completed successfully.
+
+#### Landmark export and visualization
+- Added `scripts/track_hand_in_video.py`.
+- Generated an annotated MP4 video.
+- Generated `frames.csv` with one row per processed frame.
+- Generated `landmarks.csv` with one row per detected landmark.
+
+#### Validated output
+Output directory: `/tmp/thumbtrace_output/`
+
+- `thumbtrace_annotated.mp4`
+- `frames.csv`
+- `landmarks.csv`
+
+Counts:
+- `frames.csv`: 483 lines including header; 482 frame records.
+- `landmarks.csv`: 10,123 lines including header; 10,122 landmark records.
+- Expected landmark count: 482 * 21 = 10,122.
+- User visually confirmed that the annotated video looks correct.
+- CSV headers and sample records were inspected successfully.
+
+#### Important limitations
+- The 100% tracking coverage result applies only to this test video.
+- Current test configuration uses one requested hand.
+- Video timestamps are reconstructed from reported FPS and assume constant frame rate.
+- Landmark z coordinates represent relative depth, not metric distance.
+- MediaPipe runtime emits a NORM_RECT warning during inference; it has not prevented successful tracking. Investigate image-dimension handling before treating the warning as resolved.
+
+#### Next milestone
+Begin temporal feature analysis:
+- Define documented landmark coordinate conventions.
+- Study trajectories of individual landmarks.
+- Implement geometric measurements and temporal descriptors.
+- Examine smoothing, missing detections, and noise.
+- Keep raw landmark records separate from derived feature tables.
+- Establish reproducible visualization and analysis before training ML models.
+
+No classification model has been trained yet.
