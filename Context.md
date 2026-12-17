@@ -1101,3 +1101,37 @@ At the end of a work session, update this document's **Current progress snapshot
 Implement a reproducible video-processing pipeline using OpenCV and MediaPipe VIDEO mode. Start with a short, controlled, consent-based hand-motion video. Preserve frame indices and timestamps, export landmark data, and optionally generate an annotated video.
 
 Do not collect or analyze real authentication credentials. All later interaction experiments must use the project's synthetic keypad and disposable labels.
+
+### Video Processing Milestone — 2026-12-18
+
+#### Completed
+- Created modular package structure under `src/thumbtrace/`.
+- Added `video/reader.py` with:
+  - VideoMetadata dataclass
+  - VideoFrame dataclass
+  - VideoReader class
+  - Sequential frame decoding using OpenCV
+  - Resource management through context manager
+  - Reconstructed monotonically increasing timestamps
+- Added `scripts/inspect_video.py` for video inspection and validation.
+- Added package initialization files.
+
+#### Validation
+Test video: `~/Movies/thumbtrace_test.mov`
+
+- Backend: FFMPEG
+- Resolution: 1620x1080
+- Reported FPS: 29.996888
+- Reported frames: 482
+- Successfully decoded frames: 482
+- Duration: approximately 16.068 seconds
+- First timestamp: 0 ms
+- Last timestamp: 16035 ms
+- Frame count validation: passed
+- Timestamp monotonicity validation: passed
+
+#### Known limitation
+Timestamps are currently reconstructed from frame index and reported FPS. This assumes constant frame rate and must not be treated as source presentation timestamps for variable-frame-rate videos.
+
+#### Next milestone
+Implement MediaPipe VIDEO-mode hand tracking using `HandLandmarker.detect_for_video()`, connect it to VideoReader, and generate per-frame hand landmark records.
